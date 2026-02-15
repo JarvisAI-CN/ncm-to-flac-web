@@ -32,12 +32,14 @@ header('Content-Length: ' . filesize($filePath));
 
 readfile($filePath);
 
+/*
 // 清理临时文件
 if (isset($downloadData['cleanup'])) {
     foreach ($downloadData['cleanup'] as $file) {
         @unlink($file);
     }
 }
+*/
 
 // 清除 session
 unset($_SESSION['ncm_download_' . $_GET['token']]);

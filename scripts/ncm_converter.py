@@ -17,7 +17,8 @@ class NCMDecrypter:
     """NCM 文件解密器"""
     
     # NCM 文件魔术字
-    MAGIC = b'CTCN'
+    MAGIC_CTCN = b'CTCN'
+    MAGIC_CTEN = b'CTEN'
     
     # 内置密钥（用于解密 NCM 的密钥数据）
     BUILT_IN_KEY = base64.b64decode(
@@ -137,7 +138,7 @@ class NCMDecrypter:
             return None
         
         # 检查魔术字
-        if not data.startswith(self.MAGIC):
+        if not (data.startswith(self.MAGIC_CTCN) or data.startswith(self.MAGIC_CTEN)):
             print("不是有效的 NCM 文件")
             return None
         

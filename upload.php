@@ -40,8 +40,8 @@ function validateNcmFile(string $filePath): bool {
     $magic = fread($handle, 4);
     fclose($handle);
     
-    // NCM 文件魔术字: CTCN
-    return $magic === 'CTCN';
+    // NCM 文件魔术字: CTCN 或 CTEN
+    return $magic === 'CTCN' || $magic === 'CTEN';
 }
 
 // 主处理逻辑
@@ -74,8 +74,8 @@ if ($fileExt !== 'ncm') {
     sendJsonResponse(false, '仅支持 .ncm 格式文件');
 }
 
-// 文件大小检查（50MB 限制）
-$maxSize = 50 * 1024 * 1024;
+// 文件大小检查（300MB 限制）
+$maxSize = 300 * 1024 * 1024;
 if ($_FILES['ncm_file']['size'] > $maxSize) {
     http_response_code(400);
     sendJsonResponse(false, '文件大小超过 50MB 限制');

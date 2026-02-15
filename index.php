@@ -308,7 +308,7 @@
             <div class="upload-area" id="uploadArea">
                 <div class="upload-icon">☁️</div>
                 <p class="upload-text" id="uploadText">点击选择或拖拽文件</p>
-                <p class="upload-hint">支持 .ncm 格式，最大 50MB</p>
+                <p class="upload-hint">支持 .ncm 格式，最大 300MB</p>
                 <input type="file" name="ncm_file" id="fileInput" accept=".ncm" required>
             </div>
 
@@ -459,9 +459,9 @@
 
         // 文件大小验证
         fileInput.addEventListener('change', function() {
-            const maxSize = 50 * 1024 * 1024; // 50MB
+            const maxSize = 300 * 1024 * 1024; // 300MB
             if (this.files.length > 0 && this.files[0].size > maxSize) {
-                showMessage('文件大小超过 50MB 限制', 'error');
+                showMessage('文件大小超过 300MB 限制', 'error');
                 fileInput.value = '';
                 fileInfo.classList.remove('active');
             }
